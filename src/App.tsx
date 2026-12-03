@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Sidebar } from './components/Sidebar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -104,9 +104,11 @@ const AppShell: React.FC = () => {
 };
 
 export default function App() {
+  // Hash navigation avoids 404 errors when opening lessons directly on GitHub Pages.
+  const Router = import.meta.env.BASE_URL === '/' ? BrowserRouter : HashRouter;
   return (
-    <BrowserRouter>
+    <Router>
       <AppShell />
-    </BrowserRouter>
+    </Router>
   );
 }
