@@ -120,12 +120,12 @@ export const ResourcesPage: React.FC = () => {
             </p>
           </div>
           <a
-            href="https://ance.gov.md/"
+            href="https://ance.gov.md/content/disciplina-la-solicitare-sesiunea-de-baz%C4%83-bac-2026"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#087E88] hover:bg-[#066972] text-white transition-colors whitespace-nowrap shrink-0"
           >
-            Portalul oficial ANCE
+            Teste și bareme BAC Chimie 2026
             <ExternalLink className="w-4 h-4" />
           </a>
         </div>
