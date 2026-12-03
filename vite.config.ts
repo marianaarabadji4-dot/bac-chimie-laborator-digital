@@ -5,8 +5,27 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  // GitHub Pages uses a repository subpath; AI Studio keeps the normal root path.
+  const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+  const pagesBase = '/bac-chimie-laborator-digital/';
   return {
+    base: isGitHubPages ? pagesBase : '/',
     plugins: [
+      // Keep lesson images and uploaded PDF paths valid on GitHub Pages.
+      // This adjustment runs only during the GitHub Pages build.
+      {
+        name: 'github-pages-static-resource-paths',
+        enforce: 'pre',
+        apply: 'build',
+        transform(code: string, id: string) {
+          if (!isGitHubPages || !/\.[cm]?[jt]sx?(?:\?|$)/.test(id)) return null;
+          const fixed = code.replace(
+            /(['"`])\/(src\/assets\/|assets\/aistudio\/)/g,
+            (_match, quote, resourcePath) => `${quote}${pagesBase}${resourcePath}`,
+          );
+          return fixed === code ? null : { code: fixed, map: null };
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
