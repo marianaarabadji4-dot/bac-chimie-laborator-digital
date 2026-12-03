@@ -36,7 +36,7 @@ export const AnceResourcesPage: React.FC = () => {
           <div className="max-w-2xl space-y-1">
             <h2 className="text-base font-display font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-[#087E88] dark:text-[#4CE5CE]" />
-              Acces direct către testele și baremele oficiale ANCE
+              Teste BAC și curriculum dedicate disciplinei Chimie
             </h2>
             <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200">
               Platforma LabBAC CHIMIE nu înlocuiește testele oficiale și nu creează simulări artificiale de BAC; consultați arhiva oficială direct pe portalul guvernamental ANCE.
@@ -44,21 +44,21 @@ export const AnceResourcesPage: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             <a
-              href="https://ance.gov.md/"
+              href="https://ance.gov.md/content/disciplina-la-solicitare-sesiunea-de-baz%C4%83-bac-2026"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-[#087E88] hover:bg-[#066972] text-white transition-colors whitespace-nowrap"
             >
-              Portalul oficial ANCE
+              Teste și bareme Chimie 2026
               <ExternalLink className="w-4 h-4" />
             </a>
             <a
-              href="https://mec.gov.md/"
+              href="https://www.mec.gov.md/sites/default/files/chimie_liceu_ro.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-white dark:bg-[#0F2744] border border-slate-200 dark:border-[#1E436B] text-slate-900 dark:text-white hover:border-[#087E88] transition-colors whitespace-nowrap"
             >
-              Portalul MEC
+              Curriculum Chimie – liceu
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>
