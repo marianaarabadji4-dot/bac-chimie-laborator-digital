@@ -328,3 +328,55 @@ export interface EducationalGameMeta {
   rules: string[];
   maxScore: number;
 }
+
+export type PlatformActivityType =
+  | 'Jocuri educaționale'
+  | 'Teste interactive'
+  | 'Lecții video'
+  | 'Simulări virtuale';
+
+export type PlatformAccessType =
+  | 'Accesibil fără cont'
+  | 'Elevii joacă cu PIN / profesorul cu cont'
+  | 'Necesită verificare manuală';
+
+export type PlatformVerificationStatus =
+  | 'Verificat (HTTP 200)'
+  | 'Protecție Cloudflare / verificare manuală'
+  | 'Cont profesor necesar pentru lansare';
+
+export interface PlatformActivity {
+  id: string;
+  platformId: string;
+  platformName: string;
+  title: string;
+  topic: string;
+  grades: Grade[];
+  domains: ChemistryDomain[];
+  activityType: PlatformActivityType;
+  difficulty: Difficulty;
+  language: 'Română' | 'Engleză';
+  url: string;
+  accessType: PlatformAccessType;
+  verificationStatus: PlatformVerificationStatus;
+  description: string;
+  lessonIds: string[];
+}
+
+export interface EducationalPlatformInfo {
+  id: string;
+  name: string;
+  domainHost: string;
+  subtitle: string;
+  topicsSummary: string;
+  buttonLabel: string;
+  collectionUrl: string | null;
+  collectionLabel: string;
+  hasOpenCollection: boolean;
+  collectionAccessNote: string;
+  collectionVerificationStatus: PlatformVerificationStatus;
+  grades: Grade[];
+  domains: ChemistryDomain[];
+  activityTypes: PlatformActivityType[];
+}
+

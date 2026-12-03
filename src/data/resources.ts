@@ -202,8 +202,8 @@ export const OFFICIAL_RESOURCES: OfficialResource[] = [
     grades: [10, 11, 12],
     description:
       'Simulări și jocuri interactive în limba română pentru structura atomului, polaritatea moleculelor, soluții, pH și echilibrarea ecuațiilor chimice.',
-    url: 'https://phet.colorado.edu/ro/',
-    verifiedAt: '2026-12-02',
+    url: 'https://phet.colorado.edu/ro/simulations/filter?subjects=chemistry',
+    verifiedAt: '2026-12-03',
   },
   {
     id: 'res-molview',
@@ -214,40 +214,40 @@ export const OFFICIAL_RESOURCES: OfficialResource[] = [
     description:
       'Instrument interactiv gratuit pentru desenarea formulelor de structură și vizualizarea modelelor moleculare 3D și a legăturilor chimice.',
     url: 'https://molview.org/',
-    verifiedAt: '2026-12-02',
+    verifiedAt: '2026-12-03',
   },
   {
     id: 'res-wordwall',
-    title: 'Wordwall – Activități și jocuri interactive de chimie',
+    title: 'Wordwall – Jocuri interactive de chimie în limba română',
     category: 'Platforme educaționale și jocuri',
     institution: 'Wordwall.net',
     grades: [10, 11, 12],
     description:
-      'Platformă pentru exersare interactivă (asocieri, quiz-uri, roata aleatorie, sortare pe categorii) pentru fixarea rapidă a noțiunilor de chimie.',
-    url: 'https://wordwall.net/',
-    verifiedAt: '2026-12-02',
+      'Colecția dedicată disciplinei Chimie în limba română: metale, nemetale, oxizi, acizi, baze, săruri, hidrocarburi și compuși organici.',
+    url: 'https://wordwall.net/ro-ro/community/chimie',
+    verifiedAt: '2026-12-03',
   },
   {
     id: 'res-learningapps',
-    title: 'LearningApps – Aplicații și module interactive educaționale',
+    title: 'LearningApps – Exerciții și jocuri interactive de chimie',
     category: 'Platforme educaționale și jocuri',
     institution: 'LearningApps.org',
     grades: [10, 11, 12],
     description:
-      'Bibliotecă deschisă de exerciții multimedia interactive create de profesori (clasificări, puzzle-uri, axe cronologice, potriviri).',
-    url: 'https://learningapps.org/',
-    verifiedAt: '2026-12-02',
+      'Categoria oficială Chimie: exerciții de asociere, clasificare, completare și identificare a formulelor chimice.',
+    url: 'https://learningapps.org/index.php?category=63',
+    verifiedAt: '2026-12-03',
   },
   {
     id: 'res-educaplay',
-    title: 'Educaplay – Jocuri didactice, rebusuri și teste multimedia',
+    title: 'Educaplay – Rebusuri, teste și jocuri de chimie',
     category: 'Platforme educaționale și jocuri',
     institution: 'Educaplay.com',
     grades: [10, 11, 12],
     description:
-      'Platformă pentru jocuri educaționale multimedia (cuvinte încrucișate, hărți interactive, dialoguri și teste cronometrate).',
-    url: 'https://www.educaplay.com/',
-    verifiedAt: '2026-12-02',
+      'Directorul oficial de resurse pentru Chimie: test despre atom, simboluri chimice și formule.',
+    url: 'https://www.educaplay.com/learning-resources/?areas=6',
+    verifiedAt: '2026-12-03',
   },
 ];
 

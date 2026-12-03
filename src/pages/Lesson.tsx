@@ -26,6 +26,11 @@ import { LESSONS, getLessonById } from '../data/lessons';
 import { CURRICULAR_MODULES } from '../data/modules';
 import { GRADES_INFO } from '../data/grades';
 import { EDUCATIONAL_GAMES } from '../data/games';
+import {
+  DIFFICULTY_LABELS,
+  EDUCATIONAL_PLATFORMS,
+  getActivitiesForLesson,
+} from '../data/educationalPlatforms';
 import { FormulaRenderer } from '../components/FormulaRenderer';
 import { QuizEngine } from '../components/QuizEngine';
 import { GamesEngine } from '../components/games/GamesEngine';
@@ -167,6 +172,11 @@ export const LessonPage: React.FC = () => {
     const matched = EDUCATIONAL_GAMES.filter((g) => ids.includes(g.id));
     return matched.length > 0 ? matched : EDUCATIONAL_GAMES.slice(0, 2);
   }, [lesson]);
+
+  const externalActivities = useMemo(
+    () => (lesson ? getActivitiesForLesson(lesson.id) : []),
+    [lesson]
+  );
 
   if (!lesson) {
     return (
@@ -1178,6 +1188,105 @@ export const LessonPage: React.FC = () => {
                 record={gameScores[activeGame.id]}
                 onSaveScore={recordGameScore}
               />
+
+              <section className="rounded-xl bg-white dark:bg-[#0F2744] border border-slate-200 dark:border-[#1E436B] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">
+                      Activități externe dedicate acestei teme (Platforme educaționale)
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                      Jocuri, teste interactive, simulări virtuale și lecții video asociate automat temei „{lesson.title}”.
+                    </p>
+                  </div>
+                  <Link
+                    to="/resurse#platforme-educationale"
+                    className="text-xs font-semibold text-[#087E88] dark:text-[#4CE5CE] hover:underline inline-flex items-center gap-1"
+                  >
+                    Toate platformele de chimie <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+
+                {externalActivities.length > 0 ? (
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {externalActivities.map((act) => {
+                      const plat = EDUCATIONAL_PLATFORMS.find((p) => p.id === act.platformId);
+                      return (
+                        <div
+                          key={act.id}
+                          className="rounded-xl bg-slate-50 dark:bg-[#081B32] border border-slate-200 dark:border-[#1E436B] p-4 flex flex-col justify-between gap-3"
+                        >
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#087E88] dark:text-[#4CE5CE]">
+                                {plat && (
+                                  <img
+                                    src={`https://www.google.com/s2/favicons?domain=${encodeURIComponent(
+                                      plat.domainHost
+                                    )}&sz=32`}
+                                    alt={act.platformName}
+                                    width={16}
+                                    height={16}
+                                    referrerPolicy="no-referrer"
+                                    className="w-4 h-4 rounded-sm"
+                                  />
+                                )}
+                                {act.platformName} · {act.activityType}
+                              </span>
+                              <span className="text-slate-500 dark:text-slate-400">
+                                {DIFFICULTY_LABELS[act.difficulty]} · {act.language}
+                              </span>
+                            </div>
+                            <h4 className="text-sm font-display font-bold text-slate-900 dark:text-white">
+                              {act.title}
+                            </h4>
+                            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                              {act.description}
+                            </p>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                              <span
+                                className={
+                                  act.verificationStatus === 'Verificat (HTTP 200)'
+                                    ? 'text-emerald-700 dark:text-emerald-400 font-medium'
+                                    : 'text-amber-700 dark:text-amber-400 font-medium'
+                                }
+                              >
+                                {act.verificationStatus}
+                              </span>{' '}
+                              · {act.accessType}
+                            </div>
+                          </div>
+
+                          <div className="pt-2 border-t border-slate-200 dark:border-[#1E436B] flex justify-end">
+                            <a
+                              href={act.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#12365A] hover:bg-[#087E88] text-white transition-colors"
+                            >
+                              Deschide activitatea
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="rounded-xl bg-slate-50 dark:bg-[#081B32] border border-slate-200 dark:border-[#1E436B] p-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    <span>
+                      Explorați colecțiile dedicate de chimie pe Wordwall, LearningApps, Educaplay, PhET și Studii.md pentru exersare suplimentară la această temă.
+                    </span>
+                    <Link
+                      to="/resurse#platforme-educationale"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#087E88] text-white shrink-0"
+                    >
+                      Platforme de chimie
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
+              </section>
             </div>
           )}
 
